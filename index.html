@@ -1,5 +1,9 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>아워페이스</title>
+<title>아워페이스 - 우리 가족의 걸음을 한 권의 노트에</title>
+<meta name="description" content="여행 기록, 육아 기록, 둘이 함께 쓰는 캘린더를 한 앱에 남기는 가족 기록장. 초대 코드 하나로 가족을 연결하면 같은 노트를 함께 씁니다.">
+<meta property="og:title" content="아워페이스 - 우리 가족의 걸음을 한 권의 노트에">
+<meta property="og:description" content="여행 기록, 육아 기록, 둘이 함께 쓰는 캘린더를 한 앱에 남기는 가족 기록장. 초대 코드 하나로 가족을 연결하면 같은 노트를 함께 씁니다.">
+<meta property="og:type" content="website">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -157,6 +161,42 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
   .bar .play { margin-left: auto; }
   .feature li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
+
+/* 휴대폰: 메뉴를 가로로 밀어 보는 두 번째 줄로, 기능은 제목 → 화면 → 설명 순서, 상세 목록은 접기 */
+details.more { border: 0 !important; }
+details.more > summary { display: none; }
+@media (max-width: 860px) {
+  html { scroll-padding-top: 116px; }
+  .bar { flex-wrap: wrap; row-gap: 0; min-height: 56px; }
+  nav.links { display: flex; order: 3; flex-basis: 100%; margin: 0 -20px; padding: 0 20px 10px; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  nav.links::-webkit-scrollbar { display: none; }
+  nav.links a { flex: none; font-size: 14px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+  .hero { padding-block: 28px 24px; gap: 24px; }
+  .hero .cta { margin-top: 24px; }
+  .hero .cta .play { flex: 1 1 100%; justify-content: center; }
+  .trail { margin-top: 24px; }
+  .hero figure img { width: min(62%, 240px); }
+  section.film { padding-block: 32px; gap: 20px; }
+  .film video { width: min(66%, 260px); border-radius: 22px; }
+  section.feat { padding-block: 32px 8px; }
+  .feature, .feature.flip { gap: 0; padding-block: 28px; }
+  .feature .txt { display: contents; }
+  .feature .tag { order: 0; margin-bottom: 10px; justify-self: start; }
+  .feature h3 { order: 1; font-size: 24px; }
+  .feature figure, .feature.flip figure { order: 2; margin: 18px 0; }
+  .feature figure img { width: min(56%, 220px); }
+  .feature .desc { order: 3; font-size: 16px; }
+  .feature details.more { order: 4; margin-top: 14px; }
+  details.more { border: 0 !important; }
+  details.more > summary { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; font-size: 15px; font-weight: 700; color: var(--ink); justify-content: flex-start; }
+  details.more > summary::after { content: "+"; margin-left: 0; }
+  details.more[open] > summary::after { content: "−"; }
+  details.more > ul { margin-top: 0; }
+  .together, .block, .closing { padding-block: 36px; }
+  .grid3.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid3.two div { padding-right: 12px; }
+  summary { font-size: 16px; }
+}
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
 
@@ -233,12 +273,14 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
           <span class="tag" style="color: var(--lake)">여행</span>
           <h3>다녀온 곳은 지도에,<br>추억은 기록장에</h3>
           <p class="desc">장소를 검색해 고르고 사진과 별점, 그날의 날씨를 함께 남겨요. 같은 곳에 다시 가면 이전 방문을 알아서 묶어 보여 줍니다.</p>
+          <details class="more"><summary>자세히 보기</summary>
           <ul>
             <li><b>기록</b><span>사진 · 별점 · 날씨 · 종류(여행·맛집·카페·숙소)</span></li>
             <li><b>지도</b><span>다녀온 곳과 찜한 곳을 핀으로, 지역별로 모아 보기</span></li>
             <li><b>통계</b><span>지역별·종류별·달마다 얼마나 다녔는지</span></li>
             <li><b>재방문</b><span>"3번째 방문"처럼 이전 기록과 연결</span></li>
           </ul>
+          </details>
         </div>
       </article>
 
@@ -248,6 +290,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
           <span class="tag" style="color: var(--lake)">이달의 추천</span>
           <h3>아이 개월 수에 맞춘<br>이달의 나들이</h3>
           <p class="desc">매달 한국관광공사 관광정보에서 축제, 가 볼 만한 곳, 전통시장 같은 도심 장소를 모아, 사는 곳과 아이 나이, 좋아하는 여행, 그동안 남긴 기록을 보고 우리 가족에게 맞는 순서로 골라 드려요.</p>
+          <details class="more"><summary>자세히 보기</summary>
           <ul>
             <li><b>맞춤 순서</b><span>사는 권역 · 아이 기준 · 좋아하는 여행 · 별점을 많이 준 장소 종류</span></li>
             <li><b>좋아하는 여행</b><span>자연·풍경, 문화·역사, 축제·체험, 맛집·도심 중 여러 개 골라요</span></li>
@@ -255,6 +298,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
             <li><b>축제 기간</b><span>찜한 축제가 끝나기 3일 전에 알려 드려요</span></li>
             <li><b>찜 → 계획</b><span>찜한 곳을 지도에서 보고, 데이트 일정으로 바로 잡기</span></li>
           </ul>
+          </details>
         </div>
       </article>
 
@@ -264,12 +308,14 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
           <span class="tag" style="color: var(--lake)">장소 추천</span>
           <h3>가기 전에 알아야 할 것,<br>한 화면에</h3>
           <p class="desc">추천 장소를 누르면 운영시간과 쉬는 날, 주차와 유모차 정보를 먼저 보여 드려요. 근처에서 밥 먹고 쉬어 갈 음식점·카페도 함께 골라 두었어요.</p>
+          <details class="more"><summary>자세히 보기</summary>
           <ul>
             <li><b>이용 정보</b><span>운영시간 · 쉬는 날 · 주차 · 유모차 · 체험 연령 (한국관광공사)</span></li>
             <li><b>주변 코스</b><span>가까운 음식점과 카페, 거리와 함께 (Google Maps)</span></li>
             <li><b>찜하기</b><span>가족 찜 목록에 담기고, 지도에 노란 핀으로 보여요</span></li>
             <li><b>길 찾기</b><span>Google 지도로 바로 열기</span></li>
           </ul>
+          </details>
         </div>
       </article>
 
@@ -279,6 +325,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
           <span class="tag" style="color: var(--pine)">육아 · 성장</span>
           <h3>성장 곡선과<br>예방접종까지</h3>
           <p class="desc">키와 몸무게를 적으면 국민건강보험공단 성장도표 기준으로 백분위를 계산해 곡선 위에 그려요. 다음 예방접종도 표준 일정으로 챙겨 드립니다.</p>
+          <details class="more"><summary>자세히 보기</summary>
           <ul>
             <li><b>성장 곡선</b><span>키 · 몸무게 · 머리둘레, 백분위 띠(3·50·97) 위에 우리 아이</span></li>
             <li><b>측정 기록</b><span>달마다 묶어 날짜 · 키 · 몸무게 · 머리둘레를 표로</span></li>
@@ -286,6 +333,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
             <li><b>예방접종</b><span>질병관리청 표준 일정 기준 다음 접종</span></li>
             <li><b>아이 둘</b><span>아이를 2명까지 등록하고 오가며 볼 수 있어요</span></li>
           </ul>
+          </details>
         </div>
       </article>
 
@@ -295,12 +343,14 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
           <span class="tag" style="color: var(--pine)">육아일기 · 이유식</span>
           <h3>엄마의 기록,<br>아빠의 기록</h3>
           <p class="desc">같은 하루를 둘이 따로 써도 한 장에 모여요. 이유식은 재료와 양, 아이의 반응까지 남기고, 처음 먹은 재료는 3일 동안 반응을 살피도록 알려 드립니다.</p>
+          <details class="more"><summary>자세히 보기</summary>
           <ul>
             <li><b>육아일기</b><span>사진과 함께, 엄마·아빠 각자의 글, 타임라인으로 보기</span></li>
             <li><b>이유식</b><span>재료 검색(식품의약품안전처 자료) · 반응 · 알레르기 경고</span></li>
             <li><b>분유</b><span>하루 합계와 단계</span></li>
             <li><b>재료 도감</b><span>먹어 본 재료를 한눈에</span></li>
           </ul>
+          </details>
         </div>
       </article>
 
@@ -310,11 +360,13 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
           <span class="tag" style="color: var(--pine)">육아일기 카드</span>
           <h3>오늘 하루를<br>한 장의 카드로</h3>
           <p class="desc">일기 상세에서 &quot;카드 저장&quot;을 누르면 대표 사진, 날짜와 개월 수, 제목과 본문, 엄마·아빠의 한마디를 한 장의 이미지로 만들어 갤러리에 저장해요. 메신저로 할머니·할아버지께 보내기 좋아요.</p>
+          <details class="more"><summary>자세히 보기</summary>
           <ul>
             <li><b>담기는 것</b><span>대표 사진 · 날짜 · 개월 수 · 기분 · 제목 · 본문 · 엄마·아빠의 한마디</span></li>
             <li><b>저장</b><span>휴대폰 갤러리에 바로 저장</span></li>
             <li><b>크기</b><span>가로 1080px, 메신저와 SNS에 올리기 좋은 크기</span></li>
           </ul>
+          </details>
         </div>
       </article>
 
@@ -324,12 +376,14 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
           <span class="tag" style="color: var(--berry)">캘린더 · 결산</span>
           <h3>둘이 함께 쓰는 캘린더,<br>연말엔 한 해 결산</h3>
           <p class="desc">데이트와 기념일, 서로의 일정을 한 달력에 모아요. 처음 만난 날을 적으면 100일과 1주년은 저절로 생기고, 12월에는 한 해를 넘겨 보는 결산이 도착합니다.</p>
+          <details class="more"><summary>자세히 보기</summary>
           <ul>
             <li><b>기념일</b><span>100일 단위 · 매년 · 생일처럼 직접 추가</span></li>
             <li><b>내 일정</b><span>필요하면 가족에게 "바쁨"으로만 보이게</span></li>
             <li><b>1년 전 오늘</b><span>지난 기록을 홈에 다시 꺼내고 아침에 알려 드려요</span></li>
             <li><b>연말 결산</b><span>다녀온 곳 · 자란 키 · 처음 먹은 재료, 한 장씩 이미지로 공유</span></li>
           </ul>
+          </details>
         </div>
       </article>
 
@@ -339,12 +393,14 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
           <span class="tag" style="color: var(--berry)">함께 알림</span>
           <h3>가족이 올린 글과 일정,<br>바로 알려 드려요</h3>
           <p class="desc">가족이 여행 기록이나 육아일기를 올리면, 일정을 등록하거나 가고 싶은 곳을 찜하면 바로 알림이 가요. 앱을 열면 아직 안 본 기록에 점이 찍혀 있어요.</p>
+          <details class="more"><summary>자세히 보기</summary>
           <ul>
             <li><b>게시글</b><span>&quot;OO님이 게시글을 등록했어요&quot; · 여행 기록과 육아일기</span></li>
             <li><b>일정</b><span>&quot;OO님이 일정을 등록했어요&quot;, 하루 전 &quot;내일 일정이 있어요&quot;</span></li>
             <li><b>찜</b><span>&quot;OO님이 가고 싶은 곳을 찜했어요&quot;</span></li>
             <li><b>끄기</b><span>My › 알림 설정에서 종류별로 끌 수 있어요</span></li>
           </ul>
+          </details>
         </div>
       </article>
 
@@ -354,6 +410,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
           <span class="tag" style="color: var(--ink)">홈 화면 위젯</span>
           <h3>앱을 열지 않아도<br>오늘의 우리를 한눈에</h3>
           <p class="desc">휴대폰 홈 화면에 위젯을 올려 두면 함께한 날과 다가오는 일정, 아이 소식을 바로 볼 수 있어요. 빠른 기록 버튼을 누르면 해당 작성 화면으로 곧장 열립니다.</p>
+          <details class="more"><summary>자세히 보기</summary>
           <ul>
             <li><b>우리 둘</b><span>함께한 날 수 (작게 2×2)</span></li>
             <li><b>다음 기념일</b><span>가장 가까운 기념일과 D-day (2×2)</span></li>
@@ -362,6 +419,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
             <li><b>1년 전 오늘</b><span>그날의 기록 사진 (4×2)</span></li>
             <li><b>빠른 기록</b><span>버튼 4개를 직접 골라요 · 앱 홈과 같은 버튼 (4×1)</span></li>
           </ul>
+          </details>
         </div>
       </article>
     </section>
@@ -385,7 +443,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
   <div class="wrap">
     <section class="block">
       <div><span class="eyebrow">알림</span><h2 style="margin-top: 12px">필요한 때만, 꺼 둘 수도 있게</h2></div>
-      <div class="grid3">
+      <div class="grid3 two">
         <div><b>가족의 새 기록</b><span>가족이 글이나 일정을 올리면</span></div>
         <div><b>내일 일정</b><span>일정 하루 전 오전 9시</span></div>
         <div><b>1년 전 오늘</b><span>지난 기록이 있는 날 아침</span></div>
@@ -454,4 +512,13 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
   </div>
 </main>
 
+<script>
+{
+  // PC에서는 기능 상세 목록을 항상 펼치고, 휴대폰에서는 접어 둔다
+  const mq = window.matchMedia('(min-width: 861px)');
+  const sync = () => document.querySelectorAll('details.more').forEach(d => { d.open = mq.matches; });
+  sync();
+  if (mq.addEventListener) mq.addEventListener('change', sync);
+}
+</script>
 </body></html>
